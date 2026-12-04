@@ -133,8 +133,16 @@
             </div>
           </li>
           <li class="research-branch">
+            <h4>3D Generation</h4>
+            <div class="research-papers" aria-label="Papers in 3D Generation">
+                <a href="https://arxiv.org/abs/2612.02454">GaussianDiT</a>
+                <a href="https://arxiv.org/abs/2611.38361">WorldEdge</a>
+            </div>
+          </li>
+          <li class="research-branch">
             <h4>Spatial Scene Understanding</h4>
             <div class="research-papers" aria-label="Papers in Spatial Scene Understanding">
+                <a href="https://arxiv.org/abs/2612.03828">EcoLGS</a>
                 <a href="https://arxiv.org/abs/2503.18052"><span class="paper-name">SceneSplat</span><span class="paper-venue">ICCV 2025 Oral 🏆</span></a>
                 <a href="https://arxiv.org/abs/2506.08710"><span class="paper-name">SceneSplat++</span><span class="paper-venue">NeurIPS 2025</span></a>
                 <a href="https://arxiv.org/abs/2512.17817"><span class="paper-name">Chorus</span><span class="paper-venue">CVPR 2026 Award List 🏆</span></a>
@@ -177,6 +185,8 @@
           <heading>✨News🔥</heading>
           <ul id="newsList">
           <p>
+            <li class="news-item" data-date="2026-12"><strong>12/2026</strong> Our preprints <a href="https://arxiv.org/abs/2612.02454">GaussianDiT</a> and <a href="https://arxiv.org/abs/2612.03828">EcoLGS</a> are now available on arXiv.</li>
+            <li class="news-item" data-date="2026-11"><strong>11/2026</strong> Our preprint <a href="https://arxiv.org/abs/2611.38361">WorldEdge: Persistent Task-Driven World Expansion</a> is now available on arXiv.</li>
             <li class="news-item" data-date="2026-05"><strong>05/2026</strong> 🏆 Our paper <a href="https://arxiv.org/pdf/2512.17817">Chorus: Multi-Teacher Pretraining for Holistic 3D Gaussian Scene Encoding</a> has been accepted by CVPR 2026 (Award List).
             <li class="news-item" data-date="2026-01"><strong>01/2026</strong> 🎉 Our paper <a href="https://openreview.net/forum?id=IBzmQVia88">ExDA: Rethinking Expressivity and Degradation-Awareness in Attention for All-in-One Blind Image Restoration</a> has been accepted by ICLR 2026.
             <li class="news-item" data-date="2026-01"><strong>01/2026</strong> 🎉 Our paper <a href="https://openreview.net/forum?id=DKD4QbOKBN">EgoNight: Towards Egocentric Vision Understanding at Night with a Challenging Benchmark</a> has been accepted by ICLR 2026.
@@ -201,6 +211,72 @@
 
     <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
       <heading>Research</heading>
+      <tr id="ecolgs">
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <div class="one">
+            <!-- Original Figure 3 from arXiv:2612.03828v1, CC BY 4.0. -->
+            <a href="https://arxiv.org/abs/2612.03828"><img src="assets/images/EcoLGS.png" width="180" style="max-height:160px;object-fit:contain" alt="EcoLGS importance sampling, fixed-position refinement, and language feature lifting pipeline" loading="lazy" decoding="async"></a>
+          </div>
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <a href="https://arxiv.org/abs/2612.03828">
+            <papertitle>EcoLGS: Economical Language Gaussian Splatting for 3D Semantic Understanding</papertitle>
+          </a>
+          <br>
+          Mengjiao Ma, Deheng Zhang, Xiaoye Wang, <strong>Runyi Yang</strong>, Lei Sun, Luc Van Gool, Danda Pani Paudel
+          <br>
+          <span style="color:#FF0000">arXiv, 2026</span>
+          <br>
+          <br>
+          EcoLGS builds compact language Gaussian fields through importance sampling, fixed-position refinement, and multi-view feature lifting, preserving open-vocabulary scene understanding with far fewer Gaussians.
+          <br>
+          <a href="https://arxiv.org/abs/2612.03828">arxiv</a>
+        </td>
+      </tr>
+      <tr id="gaussiandit" style="background-color: #ffffd0;">
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <div class="one">
+            <!-- Original teaser from https://gaussiandit.github.io/static/images/teaser.jpg; paper CC BY 4.0. -->
+            <a href="https://gaussiandit.github.io/"><img src="assets/images/GaussianDiT.jpg" width="180" style="max-height:160px;object-fit:contain" alt="GaussianDiT overview with generated indoor Gaussian scenes and scene completion examples" loading="lazy" decoding="async"></a>
+          </div>
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <a href="https://gaussiandit.github.io/">
+            <papertitle>GaussianDiT: 3D Gaussian Scene Generation with Spatial Latent Diffusion</papertitle>
+          </a>
+          <br>
+          <strong>Runyi Yang</strong>, Mengjiao Ma, Letian Shi, Deheng Zhang, Kanzhi Wu, Lei Sun, Luc Van Gool, Ajad Chhatkuli, Danda Pani Paudel
+          <br>
+          <span style="color:#FF0000">arXiv, 2026</span>
+          <br>
+          <br>
+          GaussianDiT learns a compact spatial latent representation of full Gaussian scenes and uses diffusion to generate indoor environments, supporting fast scene generation and completion.
+          <br>
+          <a href="https://gaussiandit.github.io/">Project homepage</a> / <a href="https://arxiv.org/abs/2612.02454">arxiv</a> / <a href="https://github.com/RunyiYang/GaussianDiT">Code</a>
+        </td>
+      </tr>
+      <tr id="worldedge" style="background-color: #ffffd0;">
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <div class="one">
+            <!-- Original teaser from https://arxiv.org/html/2611.38361v1/teaser.png, by the WorldEdge authors. -->
+            <a href="https://arxiv.org/abs/2611.38361"><img src="assets/images/WorldEdge.png" width="180" style="max-height:160px;object-fit:contain" alt="WorldEdge task generation and persistent 3D world expansion with interactive objects" loading="lazy" decoding="async"></a>
+          </div>
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <a href="https://arxiv.org/abs/2611.38361">
+            <papertitle>WorldEdge: Persistent Task-Driven World Expansion</papertitle>
+          </a>
+          <br>
+          Liantian Shan*, <strong>Runyi Yang*</strong>, Yang Zhang, Chuling Li, Yuqi Lin, Jialin Yu, Zhenyu Zhang, Danda Pani Paudel, Mengyue Yang
+          <br>
+          <span style="color:#FF0000">arXiv, 2026</span>
+          <br>
+          <br>
+          WorldEdge expands persistent 3D worlds through task generation and scene construction, adding connected rooms and interactive objects while preserving existing geometry, object identities, and interaction states.
+          <br>
+          <a href="https://arxiv.org/abs/2611.38361">arxiv</a>
+        </td>
+      </tr>
       <tr style="background-color: #ffffd0;">
         <td style="padding:20px;width:25%;vertical-align:middle">
           <div class="one">
@@ -654,7 +730,7 @@
         <font size="2">
           template adapted from <a href="https://jonbarron.info/"><font size="2">Jon Barron's awesome website</font></a>
           <br>
-          Last updated: <span id="lastUpdated">12 August 2025</span>
+          Last updated: <span id="lastUpdated">4 December 2026</span>
 
         </font>
       </p>
