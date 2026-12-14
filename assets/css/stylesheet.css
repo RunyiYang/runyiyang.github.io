@@ -316,7 +316,7 @@ figcaption button { order: 2 }
 /* Background */
 .bio { display: grid; grid-template-columns: 1.7fr 1fr; gap: 6%; font-size: 15px; color: var(--copy) }
 .bio h3 { color: var(--ink); font-size: 18px; margin: 1px 0 12px }
-.bio p + p,.service details { margin-top: 14px }
+.bio p + p,.service p + p,.service details { margin-top: 14px }
 .service ul { font-size: 14px; padding: 10px 0 0 1.2em; display: grid; gap: 6px }
 footer { border-top: 1px solid var(--line); font-size: 13px; padding: 24px 0 40px; color: var(--muted) }
 footer,footer div { display: flex; align-items: center; gap: 20px }
