@@ -59,3 +59,21 @@ for (const video of videos) {
     }
   });
 }
+
+const results = document.querySelector('#langstreet-results');
+if (results?.showModal) {
+  const selector = results.querySelector('select');
+  const figure = results.querySelector('img');
+  function showResult() {
+    figure.alt = 'LangStreet results — ' + selector.selectedOptions[0].textContent;
+    figure.src = 'assets/home/langstreet-' + selector.value + '.jpg';
+    figure.parentElement.href = figure.src;
+  }
+  selector.addEventListener('change', showResult);
+  document.querySelector('#langstreet-demo').addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    showResult();
+    results.showModal();
+  });
+}
