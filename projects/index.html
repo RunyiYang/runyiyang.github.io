@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <title>Research demos · Runyi Yang</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore 3D vision, generation, simulation and robot learning results from SceneSplat, GaussianDiT, DexNinja and PhiRIE.">
+  <link rel="icon" href="../assets/home/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/stylesheet.css">
+  <link rel="stylesheet" href="../assets/css/viewer.css">
+  <script defer src="../assets/js/viewer.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/home/mark.svg" width="32" height="35" alt="">Runyi Yang</a>
+      <a href="../#research"><svg class="icon" aria-hidden="true"><use href="../assets/home/icons.svg#i-arrow-left"/></svg>Back to research</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav aria-label="Featured projects">
+      <a href="#gaussiandit"><img src="../assets/home/demos/generation.webp" alt=""><span>GaussianDiT</span></a>
+      <a href="#scenesplat"><img src="../assets/home/demos/segmentation.webp" alt=""><span>SceneSplat Series</span></a>
+      <a href="#dexninja"><img src="../assets/home/demos/lemon.webp" alt=""><span>DexNinja</span></a>
+      <a href="#phirie"><img src="PhiRIE/media/demo-02.webp" alt=""><span>PhiRIE</span></a>
+    </nav>
+
+    <div class="workspace">
+      <section id="player" aria-label="Video player">
+        <div class="ruler">
+          <span id="status">Loading</span>
+          <button type="button" id="layout" hidden></button>
+          <span id="specs"></span>
+        </div>
+        <div class="screen">
+          <video playsinline muted loop preload="metadata"></video>
+          <div id="comparison" hidden>
+            <canvas width="560" height="420" aria-hidden="true"></canvas>
+            <canvas width="560" height="420" aria-hidden="true"></canvas>
+            <span>Input</span><span>GaussianDiT</span>
+            <div class="divider" aria-hidden="true"></div>
+            <input id="reveal" type="range" min="0" max="100" value="50" aria-label="Reveal original input on the left">
+          </div>
+          <a hidden id="failed">Open the original clip ↗</a>
+          <button type="button" class="overlay" aria-label="Play video"><svg class="icon" aria-hidden="true"><use href="../assets/home/icons.svg#i-play-fill"/></svg></button>
+        </div>
+        <div class="controls">
+          <input type="range" min="0" max="1" step="1" value="0" aria-label="Video frame">
+          <button type="button" id="toggle" aria-label="Play" title="Play or pause (space)"><svg class="icon" aria-hidden="true"><use href="../assets/home/icons.svg#i-play-fill"/></svg></button>
+          <button type="button" id="prev" aria-label="Previous frame" title="Previous frame (←)"><svg class="icon" aria-hidden="true"><use href="../assets/home/icons.svg#i-skip-back-fill"/></svg></button>
+          <button type="button" id="next" aria-label="Next frame" title="Next frame (→)"><svg class="icon" aria-hidden="true"><use href="../assets/home/icons.svg#i-skip-forward-fill"/></svg></button>
+          <span id="frame"></span>
+          <select aria-label="Playback speed">
+            <option value=".25">0.25×</option><option value=".5">0.5×</option>
+            <option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+          </select>
+          <button type="button" id="full" aria-label="Full screen" title="Full screen"><svg class="icon" aria-hidden="true"><use href="../assets/home/icons.svg#i-corners-out"/></svg></button>
+        </div>
+      </section>
+
+      <section class="info" aria-labelledby="project-title">
+        <div class="kicker"></div>
+        <h1 id="project-title"></h1>
+        <p id="description"></p>
+        <div id="clips" role="group" aria-label="Choose a demonstration"></div>
+        <div id="links"></div>
+      </section>
+      <p class="caption" aria-live="polite"></p>
+    </div>
+    <div class="shortcuts">
+      <span><kbd>1</kbd> – <kbd>4</kbd> Switch project</span>
+      <span><kbd>Space</kbd> Play / pause</span>
+      <span><kbd>←</kbd> <kbd>→</kbd> Step one frame</span>
+    </div>
+    <noscript>Enable JavaScript for the demo viewer or <a href="../#publications">browse the papers</a>.</noscript>
+  </main>
+</body>
+</html>

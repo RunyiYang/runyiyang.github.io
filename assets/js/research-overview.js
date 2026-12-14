@@ -1,95 +1,62 @@
-// Research tree inspired by Amazingren/amazingren.github.io's research.html.
-// Keep the HTML list as a fallback; enhance it with an accessible SVG tree.
+// Curved links follow the actual HTML nodes as the tree reflows. All papers
+// stay keyboard-accessible and navigable if JS or SVG is unavailable.
 (() => {
-  const section = document.querySelector('.research-overview');
-  if (!section) return;
-  const map = section.querySelector('.research-map');
-  const areas = [...map.querySelectorAll('.research-branch')].map(branch => ({
-    name: branch.querySelector('h4').textContent,
-    papers: [...branch.querySelectorAll('a')].map(link => ({
-      name: (link.querySelector('.paper-name') || link).textContent,
-      venue: link.querySelector('.paper-venue')?.textContent || '',
-      url: link.getAttribute('href')
-    }))
-  }));
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  const make = (tag, attrs, parent = svg, text) => {
-    const el = document.createElementNS(ns, tag);
-    Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, value));
-    if (text !== undefined) el.textContent = text;
-    parent.appendChild(el);
-    return el;
-  };
-  let y = 12;
-  areas.forEach(area => {
-    area.papers.forEach(paper => {
-      paper.height = 28;
-      paper.y = y + paper.height / 2;
-      y += paper.height + 6;
-    });
-    area.y = (area.papers[0].y + area.papers[area.papers.length - 1].y) / 2;
-    y += 18;
-  });
-  const height = y - 18;
-  const rootY = (areas[0].y + areas[areas.length - 1].y) / 2;
-  svg.setAttribute('viewBox', `0 0 820 ${height}`);
-  svg.setAttribute('role', 'group');
-  svg.setAttribute('aria-labelledby', 'research-tree-title');
-  svg.classList.add('research-tree');
-  make('title', {id: 'research-tree-title'}, svg, 'Physical & Spatial AI: research areas and linked papers');
-  const lines = make('g', {'aria-hidden': 'true', class: 'research-tree-lines'});
-  const nodes = make('g', {});
-  const curve = (x1, y1, x2, y2) => {
-    const mid = (x1 + x2) / 2;
-    return make('path', {d: `M${x1},${y1} C${mid},${y1} ${mid},${y2} ${x2},${y2}`}, lines);
-  };
-  const highlight = (element, paths) => {
-    const set = active => paths.forEach(path => path.classList.toggle('active', active));
-    element.addEventListener('pointerenter', () => set(true));
-    element.addEventListener('pointerleave', () => set(false));
-    element.addEventListener('focusin', () => set(true));
-    element.addEventListener('focusout', () => set(false));
-  };
-  make('circle', {cx: 175, cy: rootY, r: 3.5}, nodes);
-  const root = make('text', {x: 0, y: rootY - 7, class: 'research-tree-root'}, nodes);
-  make('tspan', {x: 0}, root, 'Physical & Spatial AI');
-  areas.forEach(area => {
-    const trunk = curve(175, rootY, 215, area.y);
-    const group = make('g', {}, nodes);
-    make('circle', {cx: 215, cy: area.y, r: 3.5}, group);
-    make('text', {x: 225, y: area.y, 'dominant-baseline': 'middle'}, group, area.name);
-    highlight(group, [trunk]);
-    area.papers.forEach(paper => {
-      const branch = curve(415, area.y, 470, paper.y);
-      make('circle', {cx: 470, cy: paper.y, r: 3.5}, nodes);
-      const link = make('a', {href: paper.url, class: 'research-tree-paper', 'aria-label': `${paper.name}${paper.venue ? `, ${paper.venue}` : ''} — ${area.name}`}, nodes);
-      make('rect', {x: 480, y: paper.y - paper.height / 2, width: paper.name.length * 8 + 20, height: paper.height, rx: 8}, link);
-      const label = make('text', {x: 490, y: paper.y, 'dominant-baseline': 'middle'}, link);
-      make('tspan', {class: 'research-tree-name'}, label, paper.name);
-      if (paper.venue) {
-        const venue = paper.venue.replace(' 🏆', '');
-        make('tspan', {class: 'research-tree-venue', dx: 6}, label, `· ${venue}`);
-        if (paper.venue.includes('🏆')) make('tspan', {class: 'research-tree-award', dx: 5}, label, '🏆');
+  const map = document.querySelector('.research-map');
+  const root = map.querySelector('.research-root');
+  const svg = map.querySelector('svg.connections');
+  const groups = [...map.querySelectorAll('.research-branch')];
+
+  function connect(a, b, side, vertical = false) {
+    const x = (a.left + a.right + side * a.width) / 2;
+    const y = vertical ? a.bottom : a.top + a.height/2;
+    const end = (b.left + b.right - side * b.width) / 2;
+    const bottom = b.top + b.height/2;
+    const mid = (x + end)/2;
+    const d = vertical
+      ? `M${a.left + 10},${y} V${bottom-12} Q${a.left + 10},${bottom} ${end},${bottom}`
+      : `M${x},${y} C${mid},${y} ${mid},${bottom} ${end},${bottom}`;
+    const group = document.createElementNS(svg.namespaceURI, 'g');
+    group.innerHTML = `<path d="${d}"/><circle cx="${end}" cy="${bottom}" r="2.7"/>`;
+    svg.appendChild(group);
+    return group;
+  }
+
+  let bindings;
+  function layout() {
+    bindings?.abort();
+    bindings = new AbortController();
+    const options = {signal: bindings.signal};
+    const rect = map.getBoundingClientRect();
+    svg.setAttribute('viewBox', [rect.x, rect.y, rect.width, rect.height].join(' '));
+    svg.replaceChildren();
+    const start = root.getBoundingClientRect();
+    const mobile = window.matchMedia('(max-width:760px)').matches;
+    const compact = window.matchMedia('(max-width:980px)').matches;
+    for (const group of groups) {
+      const area = group.querySelector('h4').getBoundingClientRect();
+      const direction = area.x < start.x ? -1 : 1;
+      const branch = connect(start, area, direction, mobile);
+      const leaves = new Map();
+      if (!mobile) {
+        const links = group.querySelectorAll('a');
+        for (const link of links) {
+          leaves.set(link, connect(area, link.getBoundingClientRect(), direction));
+          if (compact) break;
+        }
       }
-      highlight(link, [trunk, branch]);
-    });
-  });
-  const viewport = document.createElement('div');
-  viewport.className = 'research-tree-viewport';
-  viewport.appendChild(svg);
-  section.appendChild(viewport);
-  // Size each chip from its rendered label, including after web fonts load.
-  const sizeChips = () => {
-    let width = 820;
-    svg.querySelectorAll('a').forEach(link => {
-      const chipWidth = link.querySelector('text').getBBox().width + 20;
-      link.querySelector('rect').setAttribute('width', chipWidth);
-      width = Math.max(width, 480 + chipWidth + 12);
-    });
-    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
-  };
-  sizeChips();
-  if (document.fonts) document.fonts.ready.then(sizeChips);
-  map.hidden = true;
+      const highlight = target => {
+        branch.classList.toggle('lit', Boolean(target));
+        for (const [link, path] of leaves) {
+          path.classList.toggle('lit', Boolean(target) && (compact || link.contains(target)));
+        }
+      };
+      group.addEventListener('pointerover', e => highlight(e.target), options);
+      group.addEventListener('focusin', e => highlight(e.target), options);
+      group.addEventListener('pointerleave', () => highlight(null), options);
+      group.addEventListener('focusout', () => highlight(null), options);
+    }
+  }
+
+  new ResizeObserver(layout).observe(map);
+  document.fonts.ready.then(layout);
 })();
