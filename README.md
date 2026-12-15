@@ -1,6 +1,6 @@
 # Runyi Yang’s academic homepage
 
-Runyi Yang is a PhD researcher at INSAIT working on physical AI, spatial intelligence and robotics.
+Runyi Yang is a PhD candidate at INSAIT and TU Darmstadt working on physical AI, spatial intelligence and robotics.
 
 ## Local preview
 
