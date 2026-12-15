@@ -29,16 +29,14 @@ const gallery = [
     }
   },
   {
-    key: 'dexninja', area: 'Dexterous manipulation',
-    description: 'DexNinja combines a small set of real demonstrations with simulated variations. The robot learns to cut unfamiliar pieces of fruit using vision and touch.',
+    key: 'evidence', area: 'Spatial reasoning',
+    description: 'To answer a question about a room, the model locates relevant objects in video frames and combines their 3D boxes in a shared coordinate system.',
     clips: [
-      ['lemon', 'Lemon', 'lemon', 24, 'The lemon trial uses a second robot setup. The original footage plays at 8× real time.'],
-      ['strawberry', 'Strawberry', 'strawberry', 24, 'A real-world trial with a strawberry. The source footage runs at 4× real time.'],
-      ['banana', 'Banana', 'banana', 24, 'A real-world trial with a banana. The source footage runs at 4× real time.']
+      ['fusion', 'Evidence fusion', 'evidence', 30, 'Camera poses align observations of the same object across frames so they can be fused into a single 3D box.']
     ],
     links: {
-      'Project page': 'https://dex-ninja.github.io/', Paper: 'https://arxiv.org/abs/2610.17208',
-      OpenReview: 'https://openreview.net/forum?id=s3KyZlGjAU'
+      'Project page': 'https://insait-institute.github.io/EvidenceThinker/', Paper: 'https://arxiv.org/abs/2612.17323',
+      'Full video': 'https://insait-institute.github.io/EvidenceThinker/#video'
     }
   },
   {
@@ -116,7 +114,7 @@ function loadSelection() {
   layoutButton.hidden = clip[0] !== 'completion' || views.some(view => !view);
   video.setAttribute('aria-label', label);
   video.preload = layoutButton.hidden ? 'metadata' : 'auto';
-  if (layoutButton.hidden) video.poster = path + '.webp';
+  if (layoutButton.hidden) video.poster = path + (file === 'evidence' ? '.jpg' : '.webp');
   else video.removeAttribute('poster');
   video.src = path + '.mp4';
   setComparison(!layoutButton.hidden);

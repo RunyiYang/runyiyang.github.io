@@ -17,12 +17,12 @@ Open the [homepage](http://127.0.0.1:8734/) or [demo viewer](http://127.0.0.1:87
 - [index.html](index.html) contains the biography, featured projects, research tree, news and selected publications. The full bibliography lives on Google Scholar.
 - [home.js](assets/js/home.js) handles navigation, theme and preview playback. [research-overview.js](assets/js/research-overview.js) draws the connections between HTML links as the tree resizes.
 - [studio.js](assets/js/studio.js) renders an illustrative point cloud using WebGL 2. A static image provides the fallback. The room is an original illustration for the homepage. In [Physical view](http://127.0.0.1:8734/#physical) the same ball drops 1.5 m onto three surfaces under gravity. The coefficients of restitution are illustrative values for this demo.
-- [projects/index.html](projects/index.html) and [viewer.js](assets/js/viewer.js) define the project tabs and their clips. Keep the two in the same order. Each clip needs a video, a matching WebP poster, its encoded frame rate and a caption.
+- [projects/index.html](projects/index.html) and [viewer.js](assets/js/viewer.js) define the project tabs and their clips. Keep the two in the same order. Each clip needs a video, a matching poster (WebP by default, JPEG for EvidenceThinker), its encoded frame rate and a caption.
 - Standalone project sites include [CityLoc](projects/cityloc/), [SUNDAE](projects/SUNDAE/), [SceneSplat++](projects/scenesplatpp/), [ExDA](projects/exda/exda.html) and [PhiRIE](projects/PhiRIE/).
 
 ## Media and credits
 
-The demos use research footage from [SceneSplat](https://unique1i.github.io/SceneSplat_webpage/), [Chorus](https://gaussianworld.github.io/Chorus/), [GaussianDiT](https://gaussiandit.github.io/), [DexNinja](https://dex-ninja.github.io/) and [PhiRIE](projects/PhiRIE/). The comparison view crops both halves of each synchronized GaussianDiT completion frame. The project teams retain the rights to their media.
+The demos use research footage from [SceneSplat](https://unique1i.github.io/SceneSplat_webpage/), [Chorus](https://gaussianworld.github.io/Chorus/), [GaussianDiT](https://gaussiandit.github.io/), [Thinking with Spatial Evidence](https://insait-institute.github.io/EvidenceThinker/) and [PhiRIE](projects/PhiRIE/). The comparison view crops both halves of each synchronized GaussianDiT completion frame. The project teams retain the rights to their media.
 
 [Inter](assets/home/Inter-OFL.txt), [Phosphor](assets/home/Phosphor-LICENSE.txt) and [Simple Icons](https://simpleicons.org/) are served locally.
 

@@ -87,9 +87,6 @@ header {
 }
 #navigation .icon { width: 14px }
 .actions { gap: 17px }
-.actions .cv { height: 36px; border-radius: 9px; border: 1px solid var(--line); padding-inline: 14px; font-weight: 590 }
-.cv:hover { border-color: var(--accent) }
-.cv .icon { width: 16px }
 .theme,.menu { height: 40px; width: 32px; font-size: 18px }
 .menu, .theme .icon:last-child, [data-theme="dark"] .theme .icon:first-child,
 .menu[aria-expanded="false"] .icon:last-child, .menu[aria-expanded="true"] .icon:first-child { display: none }
@@ -218,6 +215,7 @@ figcaption button { order: 2 }
   color: #fff;
   background: linear-gradient(0deg, #02091aea, #02091a75 21%, transparent 52%);
 }
+.feature[data-project=evidence] h3 { max-width: calc(100% - 52px); text-wrap: balance; font-size: clamp(19px, 2.2vw, 29px) }
 .open-demo:hover { color: #fff }
 .open-demo:focus-visible { outline-offset: -5px; border-radius: inherit }
 .open-demo h3 { font-size: clamp(24px, 2.6vw, 34px); font-weight: 610; line-height: 1.1 }
@@ -470,7 +468,6 @@ footer div:first-child { color: var(--ink); margin-right: auto }
   .profiles .github span { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden }
   .profiles .social,.profiles .github { min-width: 29px }
   .actions { gap: 8px }
-  .actions .cv { height: 32px; padding-inline: 10px }
   footer div { flex-wrap: wrap; gap: 4px 12px; font-size: 12px }
 }
 @media (max-width: 370px) {
@@ -537,11 +534,6 @@ footer div:first-child { color: var(--ink); margin-right: auto }
   *,*::before,*::after { transition: none !important }
   .preview:has(.open-demo:hover) video,.figure:hover img { transform: none }
 }
-.feature[data-project=dexninja] video { object-position: center 90%; scale: 1.06 }
-@media(max-width: 760px) {
-  .feature[data-project=dexninja] video { scale: 1.14 }
-}
-
 /* Surface experiments use the same camera as the appearance and semantic views. */
 .studio { container-type: inline-size; scroll-margin-top: 30px }
 figcaption button { white-space: nowrap }
