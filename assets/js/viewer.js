@@ -25,7 +25,9 @@ const gallery = [
     links: {
       SceneSplat: 'https://unique1i.github.io/SceneSplat_webpage/',
       'SceneSplat++': 'https://scenesplatpp.gaussianworld.ai/',
-      Chorus: 'https://gaussianworld.github.io/Chorus/'
+      Chorus: 'https://gaussianworld.github.io/Chorus/',
+      LangStreet: 'https://insait-institute.github.io/LangStreet/',
+      EcoLGS: 'https://arxiv.org/abs/2612.03828'
     }
   },
   {
